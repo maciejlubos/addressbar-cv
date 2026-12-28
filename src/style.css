@@ -108,9 +108,9 @@ html:not(.js) .pow{cursor:auto}
 
 @media(max-width:860px){
  .cv{display:block}
- .bok{height:auto;padding:14px 20px;z-index:2;flex-direction:row;align-items:center}
+ .bok{height:auto;padding:14px 20px;z-index:2;flex-direction:row;align-items:center;gap:20px}
  .bok nav,.bok .kon{display:none}
- .skok{display:block;font-weight:500}
+ .skok{display:block;font-weight:500;white-space:nowrap}
  .jez{position:static;margin-left:auto}
  .adres{font-size:calc(1.375rem*var(--st,1));display:flex}.adres.dwie{display:block}
  main{padding-top:28px}main section{scroll-margin-top:28px}
