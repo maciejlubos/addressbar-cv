@@ -103,6 +103,7 @@ onBeforeUnmount(() => obserwator?.disconnect())
           <p>{{ t(p.opis) }}</p>
           <p>{{ p.tech.join(', ') }}. {{ stan(t(p.stan)) }}.</p>
           <a class="otw" :href="p.url">{{ t(napisy.otworz) }} {{ p.id }}.{{ domena }}</a>
+          <a v-if="p.kod" class="kod" :href="p.kod">{{ t(napisy.kod) }}</a>
         </div>
       </div>
       <div v-if="saZdjecia" class="ekrany">

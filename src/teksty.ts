@@ -24,6 +24,7 @@ export const napisy = {
   nastepnyProjekt: { pl: 'Następny projekt', en: 'Next project' },
   wyborProjektu: { pl: 'Wybór projektu', en: 'Choose a project' },
   otworz: { pl: 'Otwórz', en: 'Open' },
+  kod: { pl: 'Kod na GitHubie', en: 'Code on GitHub' },
   zrzuty: { pl: 'Zrzuty ekranu', en: 'Screenshots' },
   pokaz: { pl: 'Pokaż', en: 'Show' },
   powieksz: { pl: 'Powiększ', en: 'Enlarge' },

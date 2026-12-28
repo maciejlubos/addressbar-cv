@@ -80,8 +80,10 @@ dialog :focus-visible{outline-color:#fff}
 .opisy>.akt{visibility:visible;opacity:1;transform:none;transition:opacity .35s .2s,transform var(--ruch) .2s}
 .opisy h3{font-size:1.75rem;letter-spacing:-.02em}
 .opisy p{margin-top:8px;max-width:48ch}
-.otw{display:inline-block;margin-top:20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;padding:14px 20px}
+.otw,.kod{display:inline-block;margin-top:20px}
+.otw{margin-right:20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;padding:14px 20px}
 .otw:hover{background:#3a3a3a}
+.kod{font-weight:500;padding:14px 0}
 /* Zrzut wchodzi obok dolnej, krótkiej linii taśmy, dzięki temu jest większy */
 .ekrany{overflow:hidden;width:100%;height:48vh;margin-top:calc((var(--n) - 1)*-6.2vh)}
 .ekrany .t{transition:transform .6s cubic-bezier(.2,.8,.2,1);transform:translateY(calc(var(--i)*-100%));height:100%;min-height:0}
