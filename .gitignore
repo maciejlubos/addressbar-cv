@@ -1,0 +1,10 @@
+# Makiety robocze i plany: tylko lokalnie
+/makiety/
+/docs/
+/.claude/
+
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
