@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, onMounted, reactive, ref, useTemplateRef } from 'vue'
 import { cv } from '../cv'
-import { napisy, projektyId, useJezyk } from '../teksty'
+import { domena, napisy, projektyId, useJezyk } from '../teksty'
 import { kluczPowieksz } from './Powieksz.vue'
 
 const { t } = useJezyk()
@@ -83,13 +83,13 @@ onBeforeUnmount(() => obserwator?.disconnect())
             ref="przyciski"
             :key="p.id"
             type="button"
-            :aria-label="`${p.id}.mlubos.pl`"
+            :aria-label="`${p.id}.${domena}`"
             :aria-pressed="wjechal ? j === ip : undefined"
             @click="ustaw(j)"
           >{{ p.id }}</button>
         </div>
       </div>
-      <span aria-hidden="true">.mlubos.pl</span>
+      <span aria-hidden="true">.{{ domena }}</span>
     </div>
 
     <div class="dol" :style="saZdjecia ? undefined : { gridTemplateColumns: '1fr' }">
@@ -98,7 +98,7 @@ onBeforeUnmount(() => obserwator?.disconnect())
           <h3>{{ t(p.nazwa) }}</h3>
           <p>{{ t(p.opis) }}</p>
           <p>{{ p.tech.join(', ') }}. {{ stan(t(p.stan)) }}.</p>
-          <a class="otw" :href="p.url">{{ t(napisy.otworz) }} {{ p.id }}.mlubos.pl</a>
+          <a class="otw" :href="p.url">{{ t(napisy.otworz) }} {{ p.id }}.{{ domena }}</a>
         </div>
       </div>
       <div v-if="saZdjecia" class="ekrany">

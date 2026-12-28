@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { cv } from '../cv'
-import { napisy, projektyId, sekcje, useJezyk } from '../teksty'
+import { adresy, domena, napisy, projektyId, sekcje, useJezyk } from '../teksty'
 
 const props = defineProps<{ aktywna: number }>()
-const { t } = useJezyk()
+const { jezyk, t } = useJezyk()
+const inny = jezyk === 'pl' ? 'en' : 'pl'
 const lista = Object.values(sekcje)
 const kolor = computed(() => lista[props.aktywna].kolor)
 </script>
@@ -21,7 +22,7 @@ const kolor = computed(() => lista[props.aktywna].kolor)
       <a v-if="cv.projekty.length" :href="`#${t(projektyId)}`">{{ t(napisy.projekty) }}</a>
     </nav>
     <div class="adres" aria-hidden="true">
-      <span>mlubos.pl</span>
+      <span>{{ domena }}</span>
       <span class="okno">
         <span class="tasma" :style="{ '--i': aktywna }">
           <span v-for="(s, i) in lista" :key="s.id.pl">{{ i ? `/${t(s.id)}` : '' }}</span>
@@ -32,6 +33,13 @@ const kolor = computed(() => lista[props.aktywna].kolor)
       <a :href="`mailto:${cv.mail}`">{{ cv.mail }}</a>
       <a v-for="link in cv.linki" :key="link.nazwa" :href="link.url">{{ link.nazwa }}</a>
     </div>
+    <a
+      class="jez"
+      :href="adresy[inny]"
+      :lang="inny"
+      :hreflang="inny"
+      :aria-label="inny === 'en' ? 'English' : 'Polski'"
+    >{{ inny.toUpperCase() }}</a>
     <a v-if="cv.projekty.length" class="skok" :href="`#${t(projektyId)}`">{{ t(napisy.projekty) }} ↓</a>
   </aside>
 </template>

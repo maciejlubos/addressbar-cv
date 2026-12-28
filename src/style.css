@@ -22,6 +22,7 @@ button{font:inherit;color:inherit}
 .tasma span{display:block;height:var(--h)}
 .kon{display:flex;flex-wrap:wrap;gap:4px 20px}
 .skok{display:none}
+.jez{position:absolute;top:32px;right:var(--bok);padding:4px 0;font-weight:750}
 /* Zapas na dole trzyma adres w miejscu, gdy projekty nasuwają się od dołu */
 main{padding:32px clamp(20px,5vw,88px) 60vh}
 section{padding:48px 0}
@@ -96,11 +97,20 @@ dialog :focus-visible{outline-color:#fff}
 .mini button:focus-visible{outline-offset:-3px}
 .mini img{display:block;height:100%;width:auto;max-width:110px;object-fit:cover}
 
+/* Bez JavaScriptu: opisy wszystkich projektów jeden pod drugim, bez taśmy, strzałek i zrzutów */
+html:not(.js) :is(.wyb,.strz,.ekrany){display:none}
+html:not(.js) .proj{justify-content:flex-start}
+html:not(.js) .dol{grid-template-columns:minmax(0,1fr)}
+html:not(.js) .opisy{display:block}
+html:not(.js) .opisy>*{visibility:visible;opacity:1;transform:none;margin-bottom:40px}
+html:not(.js) .pow{cursor:auto}
+
 @media(max-width:860px){
  .cv{display:block}
  .bok{height:auto;padding:14px 20px;z-index:2;flex-direction:row;align-items:center}
  .bok nav,.bok .kon{display:none}
  .skok{display:block;font-weight:500}
+ .jez{position:static;margin-left:auto}
  .adres{font-size:1.375rem;display:flex}
  main{padding-top:28px}main section{scroll-margin-top:28px}
  dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:0}
@@ -108,5 +118,5 @@ dialog :focus-visible{outline-color:#fff}
  .ekran .pow img{object-position:center}.mini{justify-content:flex-start}
  .proj{justify-content:flex-start}
 }
-@media(max-width:380px){.skok{font-size:.9375rem}}
+@media(max-width:420px){.bok{gap:8px}.adres{font-size:4.6vw}.jez,.skok{font-size:.9375rem;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}

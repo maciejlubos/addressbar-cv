@@ -10,6 +10,9 @@ export function useJezyk() {
   return { jezyk, t: (tekst: Tekst) => tekst[jezyk] }
 }
 
+export const domena = 'mlubos.pl'
+export const adresy: Tekst = { pl: '/', en: '/en/' }
+
 // id to kotwica w adresie, kolor to tło lewego panelu przy tej sekcji
 export const sekcje = {
   oMnie: { id: { pl: 'o-mnie', en: 'about' }, nazwa: { pl: 'O mnie', en: 'About' }, kolor: '#ffd23f' },
@@ -25,7 +28,7 @@ export const napisy = {
   menu: { pl: 'Sekcje strony', en: 'Page sections' },
   projekty: { pl: 'Projekty', en: 'Projects' },
   projekt: { pl: 'Projekt', en: 'Project' },
-  dzis: { pl: 'dziś', en: 'now' },
+  dzis: { pl: 'dziś', en: 'present' },
   poprzedniProjekt: { pl: 'Poprzedni projekt', en: 'Previous project' },
   nastepnyProjekt: { pl: 'Następny projekt', en: 'Next project' },
   wyborProjektu: { pl: 'Wybór projektu', en: 'Choose a project' },

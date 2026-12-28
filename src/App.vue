@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, provide, ref, useTemplateRef } from 'vue'
+import { onBeforeUnmount, onMounted, provide, ref, useTemplateRef } from 'vue'
 import Adres from './components/Adres.vue'
 import Powieksz, { kluczPowieksz, type Otworz } from './components/Powieksz.vue'
 import Projekty from './components/Projekty.vue'
@@ -26,12 +26,9 @@ function licz() {
   aktywna.value = n
 }
 
-onMounted(async () => {
+onMounted(() => {
   window.addEventListener('scroll', licz, { passive: true })
   window.addEventListener('resize', licz)
-  // treść powstaje w przeglądarce, więc do kotwicy z adresu trzeba przewinąć samemu
-  await nextTick()
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
   licz()
 })
 onBeforeUnmount(() => {

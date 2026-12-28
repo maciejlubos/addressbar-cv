@@ -48,7 +48,7 @@ function klik(e: MouseEvent) {
     <div class="pas">
       <button type="button" data-r="-1" :hidden="galeria.length < 2" :aria-label="t(napisy.poprzednieZdjecie)">←</button>
       <button type="button" data-r="1" :hidden="galeria.length < 2" :aria-label="t(napisy.nastepneZdjecie)">→</button>
-      <button type="button" autofocus>{{ t(napisy.zamknij) }}</button>
+      <button type="button" :autofocus="galeria.length > 0">{{ t(napisy.zamknij) }}</button>
     </div>
     <img :src="zdjecie?.src" :alt="zdjecie ? t(zdjecie.alt) : ''">
     <p>{{ zdjecie?.podpis ? t(zdjecie.podpis) : '' }}</p>
