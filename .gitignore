@@ -5,6 +5,7 @@
 
 node_modules/
 dist/
+/strona/
 .env
 *.log
 .DS_Store

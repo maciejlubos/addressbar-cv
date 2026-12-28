@@ -1,0 +1,34 @@
+name: Wdrożenie
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # przycisk „Run workflow", np. po zmianie cv.ts na serwerze
+
+permissions: {}
+
+concurrency: wdrozenie
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Uruchom deploy.sh na serwerze
+        env:
+          HOST: ${{ secrets.SSH_HOST }}
+          PORT: ${{ secrets.SSH_PORT }}
+          KONTO: ${{ secrets.SSH_USER }}
+          KLUCZ: ${{ secrets.SSH_KEY }}
+          ODCISK: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$HOST" ]; then
+            echo "::notice::Brak sekretów SSH, wdrożenie pominięte."
+            exit 0
+          fi
+          umask 077
+          mkdir -p ~/.ssh
+          echo "$KLUCZ" > ~/.ssh/deploy
+          echo "$ODCISK" > ~/.ssh/known_hosts
+          # klucz na serwerze pozwala uruchomić tylko deploy.sh, więc nie podajemy polecenia
+          ssh -T -i ~/.ssh/deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -p "${PORT:-22}" "$KONTO@$HOST"
