@@ -1,4 +1,5 @@
 import { inject, type InjectionKey } from 'vue'
+import { cv } from './cv'
 import type { Tekst } from './typy'
 
 export type Jezyk = keyof Tekst
@@ -9,6 +10,8 @@ export function useJezyk() {
   const jezyk = inject(kluczJezyka, 'pl')
   return { jezyk, t: (tekst: Tekst) => tekst[jezyk] }
 }
+
+export const tytul = (jezyk: Jezyk) => `${cv.wstep.imie} - ${cv.wstep.rola[jezyk]}`
 
 // strony obu języków
 export const adresy: Tekst = { pl: '/', en: '/en/' }

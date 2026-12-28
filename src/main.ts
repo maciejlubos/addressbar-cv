@@ -2,10 +2,11 @@ import '@fontsource-variable/archivo'
 import { createApp, createSSRApp } from 'vue'
 import App from './App.vue'
 import './style.css'
-import { adresy, type Jezyk } from './teksty'
+import { adresy, tytul, type Jezyk } from './teksty'
 
 const jezyk: Jezyk = location.pathname.startsWith(adresy.en) ? 'en' : 'pl'
 document.documentElement.lang = jezyk
+document.title = tytul(jezyk)
 
 // po `npm run build` HTML jest gotowy, w `npm run dev` powstaje dopiero tutaj
 const el = document.getElementById('app')!
