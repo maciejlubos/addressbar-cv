@@ -27,7 +27,8 @@ button{font:inherit;color:inherit}
 main{padding:32px clamp(20px,5vw,88px) 60vh}
 section{padding:48px 0}
 main section:first-child{padding-top:0}
-main section:last-child{min-height:40vh}
+/* prawie całe okno, żeby projekty nie zasłaniały adresu ostatniej sekcji */
+main section:last-child{min-height:90vh}
 .linki{margin-top:14px}
 .tekst{white-space:pre-line}.tekst+*,:is(dl,.w)+.duzy{margin-top:20px}
 .portret{width:132px;height:132px;display:block;object-fit:cover;margin-bottom:24px}
@@ -115,7 +116,7 @@ html:not(.js) .pow{cursor:auto}
  .skok{display:block;font-weight:500;white-space:nowrap}
  .jez{position:static;margin-left:auto}
  .adres{font-size:calc(1.375rem*var(--st,1));display:flex}.adres.dwie{display:block}
- main{padding-top:28px}main section{scroll-margin-top:28px}
+ main{padding-top:28px}main section{scroll-margin-top:28px}main section:last-child{min-height:40vh}
  dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:0}
  .dol{grid-template-columns:minmax(0,1fr)}.ekrany{order:-1;margin-top:0;height:calc((100vw - 2*var(--bok))*.625 + var(--mini))}
  .ekran .pow img{object-position:center}.mini{justify-content:flex-start}

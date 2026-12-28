@@ -18,13 +18,17 @@ const powieksz = useTemplateRef('powieksz')
 const otworz: Otworz = (zdjecia, i) => powieksz.value?.otworz(zdjecia, i)
 provide(kluczPowieksz, otworz)
 
-// sekcja, której początek minął 30% wysokości okna
+// sekcja, której początek minął połowę okna; po krótkiej sekcji próg jest niżej,
+// żeby po kliknięciu w menu nie wygrywała od razu następna
 const main = useTemplateRef('main')
 const aktywna = ref(0)
 function licz() {
   let n = 0
+  let poprzednia = 0
   main.value?.querySelectorAll(':scope > section').forEach((s, i) => {
-    if (s.getBoundingClientRect().top < window.innerHeight * 0.3) n = i
+    const { top, height } = s.getBoundingClientRect()
+    if (top < Math.min(window.innerHeight * 0.5, poprzednia - 8)) n = i
+    poprzednia = height
   })
   aktywna.value = n
 }
