@@ -4,6 +4,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "predev": "[ -f src/cv.ts ] || cp src/cv.example.ts src/cv.ts",
     "dev": "vite",
     "build": "vue-tsc && vite build && vite build --ssr src/entry-server.ts --outDir node_modules/.ssr && node scripts/prerender.mjs"
   },

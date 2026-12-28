@@ -15,7 +15,7 @@ button{font:inherit;color:inherit}
 .bok nav a{text-decoration:none;padding:4px 0}
 .bok nav a:hover{text-decoration:underline}
 .bok nav [aria-current]{font-weight:750}
-.adres{--h:1.14em;font-size:clamp(2rem,4.9vw,5.6rem);line-height:var(--h);font-weight:750;letter-spacing:-.045em;white-space:nowrap}
+.adres{--h:1.14em;font-size:calc(clamp(2rem,4.9vw,5.6rem)*var(--s,1));line-height:var(--h);font-weight:750;letter-spacing:-.045em;white-space:nowrap}
 .adres>span{display:block}
 .okno{height:var(--h);overflow:hidden}
 .tasma{display:block;transition:transform var(--ruch);transform:translateY(calc(var(--h)*var(--i,0)*-1))}
@@ -29,6 +29,7 @@ section{padding:48px 0}
 main section:first-child{padding-top:0}
 main section:last-child{min-height:40vh}
 .linki{margin-top:14px}
+.tekst{white-space:pre-line}.tekst+*,:is(dl,.w)+.duzy{margin-top:20px}
 .portret{width:132px;height:132px;display:block;object-fit:cover;margin-bottom:24px}
 h1{font-size:clamp(2.3rem,4.4vw,4rem);line-height:1.02;font-weight:750;letter-spacing:-.035em}
 .rola{font-size:1.375rem;margin:8px 0 20px}
@@ -66,7 +67,7 @@ dialog :focus-visible{outline-color:#fff}
 .strz button{width:48px;height:48px;background:none;border:2px solid var(--ink);cursor:pointer;font-size:1.25rem;line-height:1}
 .strz button:hover:not(:disabled){background:var(--ink);color:#fff}
 .strz button:disabled{opacity:.3;cursor:default}
-.wyb{--h:1.14em;display:flex;align-items:center;font-size:clamp(2rem,min(8.2vw,11vh),8.5rem);line-height:var(--h);font-weight:750;letter-spacing:-.045em;white-space:nowrap}
+.wyb{--h:1.14em;display:flex;align-items:center;font-size:calc(clamp(2rem,min(8.2vw,11vh),8.5rem)*var(--s,1));line-height:var(--h);font-weight:750;letter-spacing:-.045em;white-space:nowrap}
 .wyb .okno{height:calc(var(--h)*var(--n));margin-right:-.06em}
 .wyb .okno.duzo{mask:linear-gradient(transparent,#000 34%,#000 66%,transparent);-webkit-mask:linear-gradient(transparent,#000 34%,#000 66%,transparent)}
 .wyb .tasma{display:flex;flex-direction:column;transform:translateY(calc(var(--h)*((var(--n) - 1)/2 - var(--i))));transition-duration:.6s}
@@ -111,12 +112,12 @@ html:not(.js) .pow{cursor:auto}
  .bok nav,.bok .kon{display:none}
  .skok{display:block;font-weight:500}
  .jez{position:static;margin-left:auto}
- .adres{font-size:1.375rem;display:flex}
+ .adres{font-size:calc(1.375rem*var(--st,1));display:flex}.adres.dwie{display:block}
  main{padding-top:28px}main section{scroll-margin-top:28px}
  dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:0}
  .dol{grid-template-columns:minmax(0,1fr)}.ekrany{order:-1;margin-top:0;height:calc((100vw - 2*var(--bok))*.625 + var(--mini))}
  .ekran .pow img{object-position:center}.mini{justify-content:flex-start}
  .proj{justify-content:flex-start}
 }
-@media(max-width:420px){.bok{gap:8px}.adres{font-size:4.6vw}.jez,.skok{font-size:.9375rem;white-space:nowrap}}
+@media(max-width:420px){.bok{gap:8px}.adres{font-size:calc(4.6vw*var(--st,1))}.jez,.skok{font-size:.9375rem;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}

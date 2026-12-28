@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { InjectionKey } from 'vue'
-import type { Zdjecie } from '../cv'
+import type { Zdjecie } from '../typy'
 
 export type Otworz = (zdjecia: Zdjecie[], i: number) => void
 export const kluczPowieksz: InjectionKey<Otworz> = Symbol('powieksz')

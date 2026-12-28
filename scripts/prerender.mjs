@@ -9,7 +9,7 @@ for (const [jezyk, plik] of [['pl', 'dist/index.html'], ['en', 'dist/en/index.ht
   // funkcje zamiast napisów: `$` w treści nie jest wtedy specjalny
   const html = szablon
     .replace('lang="pl"', () => `lang="${jezyk}"`)
-    .replace('<title>mlubos.pl</title>', () => glowa)
+    .replace('<title>CV</title>', () => glowa)
     .replace('<!--tresc-->', () => tresc)
   await mkdir('dist/en', { recursive: true })
   await writeFile(plik, html)

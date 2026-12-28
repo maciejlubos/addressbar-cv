@@ -8,3 +8,8 @@ dist/
 .env
 *.log
 .DS_Store
+
+# Własna treść i zdjęcia: w repo jest tylko przykład
+/src/cv.ts
+/public/img/*
+!/public/img/przyklad/

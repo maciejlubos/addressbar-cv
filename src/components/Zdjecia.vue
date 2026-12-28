@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from 'vue'
-import type { Zdjecie } from '../cv'
+import type { Zdjecie } from '../typy'
 import { napisy, useJezyk } from '../teksty'
 import { kluczPowieksz } from './Powieksz.vue'
 

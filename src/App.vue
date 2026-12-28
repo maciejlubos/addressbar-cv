@@ -5,7 +5,10 @@ import Powieksz, { kluczPowieksz, type Otworz } from './components/Powieksz.vue'
 import Projekty from './components/Projekty.vue'
 import Wpis from './components/Wpis.vue'
 import { cv } from './cv'
-import { kluczJezyka, sekcje, type Jezyk } from './teksty'
+import { kluczJezyka, type Jezyk } from './teksty'
+
+const { wstep } = cv
+const [glowny, ...reszta] = cv.kontakty
 
 const props = defineProps<{ jezyk: Jezyk }>()
 provide(kluczJezyka, props.jezyk)
@@ -47,42 +50,35 @@ function pustyLink(e: MouseEvent) {
     <div class="cv">
       <Adres :aktywna="aktywna" />
       <main ref="main">
-        <section :id="t(sekcje.oMnie.id)">
-          <img v-if="cv.portret" class="portret" :src="cv.portret" :alt="cv.imie">
-          <h1>{{ cv.imie }}</h1>
-          <p class="rola">{{ t(cv.rola) }}, {{ t(cv.miasto) }}</p>
-          <p class="duzy">{{ t(cv.opis) }}</p>
-          <p class="m">{{ t(cv.szukam) }}</p>
+        <section :id="t(wstep.adres)">
+          <img v-if="wstep.portret" class="portret" :src="wstep.portret" :alt="wstep.imie">
+          <h1>{{ wstep.imie }}</h1>
+          <p class="rola">{{ t(wstep.rola) }}{{ wstep.miasto ? `, ${t(wstep.miasto)}` : '' }}</p>
+          <p class="duzy">{{ t(wstep.opis) }}</p>
+          <p v-if="wstep.szukam" class="m">{{ t(wstep.szukam) }}</p>
         </section>
-        <section :id="t(sekcje.doswiadczenie.id)">
-          <h2>{{ t(sekcje.doswiadczenie.nazwa) }}</h2>
-          <Wpis v-for="wpis in cv.praca" :key="wpis.firma + wpis.od" :wpis="wpis" />
-        </section>
-        <section :id="t(sekcje.umiejetnosci.id)">
-          <h2>{{ t(sekcje.umiejetnosci.nazwa) }}</h2>
-          <dl>
-            <template v-for="g in cv.umiejetnosci" :key="g.grupa.pl">
+        <section v-for="s in cv.sekcje" :id="t(s.adres)" :key="s.adres.pl">
+          <h2>{{ t(s.nazwa) }}</h2>
+          <p v-if="s.tekst" class="tekst">{{ t(s.tekst) }}</p>
+          <dl v-if="s.lista?.length">
+            <template v-for="g in s.lista" :key="g.grupa.pl">
               <dt>{{ t(g.grupa) }}</dt>
               <dd>{{ g.pozycje.map((p) => (typeof p === 'string' ? p : t(p))).join(', ') }}</dd>
             </template>
           </dl>
-        </section>
-        <section :id="t(sekcje.wyksztalcenie.id)">
-          <h2>{{ t(sekcje.wyksztalcenie.nazwa) }}</h2>
-          <Wpis v-for="wpis in [...cv.edukacja, ...cv.kursy]" :key="wpis.firma + wpis.od" :wpis="wpis" />
-        </section>
-        <section :id="t(sekcje.kontakt.id)">
-          <h2>{{ t(sekcje.kontakt.nazwa) }}</h2>
-          <p class="duzy"><a :href="`mailto:${cv.mail}`">{{ cv.mail }}</a></p>
-          <p class="linki">
-            <template v-for="(link, i) in cv.linki" :key="link.nazwa">
-              <template v-if="i">, </template><a :href="link.url">{{ link.nazwa }}</a>
-            </template>
-          </p>
+          <Wpis v-for="(wpis, i) in s.wpisy" :key="i" :wpis="wpis" />
+          <template v-if="s.kontakty && glowny">
+            <p class="duzy"><a :href="glowny.url">{{ glowny.nazwa }}</a></p>
+            <p v-if="reszta.length" class="linki">
+              <template v-for="(k, i) in reszta" :key="k.nazwa">
+                <template v-if="i">, </template><a :href="k.url">{{ k.nazwa }}</a>
+              </template>
+            </p>
+          </template>
         </section>
       </main>
     </div>
-    <Projekty v-if="cv.projekty.length" />
+    <Projekty v-if="cv.projekty.lista.length" />
     <Powieksz ref="powieksz" />
   </div>
 </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Wpis } from '../cv'
+import type { Wpis } from '../typy'
 import { napisy, useJezyk } from '../teksty'
 import Zdjecia from './Zdjecia.vue'
 

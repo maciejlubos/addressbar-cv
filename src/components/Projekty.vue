@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, onMounted, reactive, ref, useTemplateRef } from 'vue'
 import { cv } from '../cv'
-import { domena, napisy, projektyId, useJezyk } from '../teksty'
+import { napisy, useJezyk } from '../teksty'
 import { kluczPowieksz } from './Powieksz.vue'
 
 const { t } = useJezyk()
 const otworz = inject(kluczPowieksz)!
 
-const projekty = computed(() => cv.projekty)
+const { domena } = cv
+const projekty = computed(() => cv.projekty.lista)
+// długi adres zmniejsza napis, żeby mieścił się w oknie
+const skala = computed(() => Math.min(1, 20 / (domena.length + 1 + Math.max(...projekty.value.map((p) => p.id.length)))))
 const linie = computed(() => Math.min(3, 2 * projekty.value.length - 1))
 const saZdjecia = computed(() => projekty.value.some((p) => p.zdjecia?.length))
 const saMiniatury = computed(() => projekty.value.some((p) => (p.zdjecia?.length ?? 0) > 1))
@@ -57,18 +60,19 @@ onBeforeUnmount(() => obserwator?.disconnect())
 
 <template>
   <section
-    :id="t(projektyId)"
+    :id="t(cv.projekty.adres)"
     class="proj"
     aria-labelledby="naglowek-projektow"
     :style="{
       '--n': linie,
+      '--s': skala,
       '--mini': saMiniatury ? '70px' : '0px',
       '--i': wjechal ? ip : -linie,
       '--kp': projekty[ip].kolor,
     }"
   >
     <div class="gora">
-      <h2 id="naglowek-projektow">{{ t(projekty.length > 1 ? napisy.projekty : napisy.projekt) }}</h2>
+      <h2 id="naglowek-projektow">{{ t(cv.projekty.nazwa) }}</h2>
       <div v-if="projekty.length > 1" class="strz">
         <button type="button" :aria-label="t(napisy.poprzedniProjekt)" :disabled="wjechal && ip === 0" @click="ustaw(ip - 1)">↑</button>
         <button type="button" :aria-label="t(napisy.nastepnyProjekt)" :disabled="wjechal && ip === projekty.length - 1" @click="ustaw(ip + 1)">↓</button>
