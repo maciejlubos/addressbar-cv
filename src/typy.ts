@@ -30,13 +30,13 @@ export type Sekcja = Naglowek & {
 
 export type Projekt = {
   id: string // początek adresu: id.domena
-  url: string
+  url?: string // brak: zamiast przycisku „Otwórz” jest napis „W trakcie prac”
   kod?: string // adres repozytorium, np. na GitHubie
   nazwa: Tekst
   opis: Tekst
-  stan: Tekst
+  stan?: Tekst
   kolor: string // tło sekcji, gdy projekt jest wybrany
-  tech: string[]
+  tech?: string[]
   zdjecia?: Zdjecie[]
 }
 

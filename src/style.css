@@ -75,31 +75,39 @@ dialog :focus-visible{outline-color:#fff}
 .wyb button{font:inherit;letter-spacing:inherit;height:var(--h);padding:0 .06em 0 0;text-align:right;background:none;border:0;opacity:.32;cursor:pointer;transition:opacity .3s}
 .wyb button:hover{opacity:.6}.wyb [aria-pressed=true]{opacity:1}
 .wyb button:focus-visible{outline-offset:-5px}
-.dol{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,5vw,80px);align-items:end}
+.dol{display:grid;grid-template-columns:min(41.6%,36rem) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);align-items:end}
 .opisy,.ekrany{display:grid}
 .opisy>*{grid-area:1/1;align-self:end;visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s,visibility 0s .2s}
 .opisy>.akt{visibility:visible;opacity:1;transform:none;transition:opacity .35s .2s,transform var(--ruch) .2s}
 .opisy h3{font-size:1.75rem;letter-spacing:-.02em}
-.opisy p{margin-top:8px;max-width:48ch}
-.otw,.kod{display:inline-block;margin-top:20px}
-.otw{margin-right:20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;padding:14px 20px}
+.opisy p{margin-top:8px;max-width:68ch;white-space:pre-line}
+.otw,.prace,.kod{display:inline-block;margin-top:20px}
+.otw,.prace{margin-right:20px}
+.prace{border:2px solid var(--ink);font-weight:500;padding:12px 18px}
+.otw{background:var(--ink);color:#fff;text-decoration:none;font-weight:500;padding:14px 20px}
 .otw:hover{background:#3a3a3a}
 .kod{font-weight:500;padding:14px 0}
-/* Zrzut wchodzi obok dolnej, krótkiej linii taśmy, dzięki temu jest większy */
-.ekrany{overflow:hidden;width:100%;height:48vh;margin-top:calc((var(--n) - 1)*-6.2vh)}
+.ekrany{--wys:min(max(30vh,220px),20vw);container-type:inline-size;grid-template-columns:minmax(0,1fr);overflow:hidden;width:100%;height:calc(var(--wys) + var(--mini))}
+/* od tej szerokości wysokość jest dobrana tak, żeby zmieściły się dwa poziome zrzuty */
+@media(min-width:1760px){.ekrany{--wys:min(38vh,(100vw - 815px)/4.2)}}
 .ekrany .t{transition:transform .6s cubic-bezier(.2,.8,.2,1);transform:translateY(calc(var(--i)*-100%));height:100%;min-height:0}
 .ekran{height:100%;display:flex;flex-direction:column;gap:10px}
 .ekran:not(.akt){visibility:hidden;transition:visibility 0s .6s}
-.ekran .pow{flex:1;min-height:0;border:0;background:none}
-.ekran .pow:focus-visible{outline-offset:-3px}
-/* contain: zrzut zawsze w całości i w swoich proporcjach, także pionowy */
-.ekran .pow img{height:100%;object-fit:contain;object-position:right bottom}
+/* Slider: zrzuty w całości, tej samej wysokości, obok siebie, ile się zmieści */
+.tor{flex:1;min-height:0;position:relative;display:flex;align-items:flex-end;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.tor::-webkit-scrollbar{display:none}
+.tor .pow{flex:none;width:auto;max-height:100%;height:100%;display:flex;align-items:flex-end;border:0;background:none;scroll-snap-align:start}
+.tor .pow:first-child{margin-left:auto}
+.tor .pow:focus-visible{outline-offset:-3px}
+.tor .pow img{width:auto;height:100%;max-width:100cqw;object-fit:contain}
 .mini{display:flex;gap:8px;justify-content:flex-end}
-.mini button{height:60px;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.7}
-.mini button:hover,.mini [aria-pressed=true]{opacity:1}
-.mini [aria-pressed=true]{border-color:var(--ink)}
+.mini button{flex:0 1 auto;min-width:36px;max-width:114px;height:60px;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.7}
+.mini button:hover,.mini [aria-current]{opacity:1}
+.mini [aria-current]{border-color:var(--ink)}
+.mini .strzalka{flex:none;width:44px;min-width:0;font-size:1.25rem}
+.mini .strzalka:disabled{opacity:.3;cursor:default}
 .mini button:focus-visible{outline-offset:-3px}
-.mini img{display:block;height:100%;width:auto;max-width:110px;object-fit:cover}
+.mini img{display:block;height:100%;width:auto;min-width:100%;max-width:100%;object-fit:cover}
 
 /* Bez JavaScriptu: opisy wszystkich projektów jeden pod drugim, bez taśmy, strzałek i zrzutów */
 html:not(.js) :is(.wyb,.strz,.ekrany){display:none}
@@ -118,9 +126,10 @@ html:not(.js) .pow{cursor:auto}
  .adres{font-size:calc(1.375rem*var(--st,1));display:flex}.adres.dwie{display:block}
  main{padding-top:28px}main section{scroll-margin-top:28px}main section:last-child{min-height:40vh}
  dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:0}
- .dol{grid-template-columns:minmax(0,1fr)}.ekrany{order:-1;margin-top:0;height:calc((100vw - 2*var(--bok))*.625 + var(--mini))}
- .ekran .pow img{object-position:center}.mini{justify-content:flex-start}
+ .dol{grid-template-columns:minmax(0,1fr)}.ekrany{order:-1;--wys:calc((100vw - 2*var(--bok))*.478)}
+ .tor .pow{width:100cqw}.tor .pow img{width:100%;height:100%;object-fit:contain}
+ .mini{justify-content:flex-start}.mini .strzalka{display:none}
  .proj{justify-content:flex-start}
 }
 @media(max-width:420px){.bok{gap:8px}.adres{font-size:calc(4.6vw*var(--st,1))}.jez,.skok{font-size:.9375rem;white-space:nowrap}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html,.tor{scroll-behavior:auto}}
