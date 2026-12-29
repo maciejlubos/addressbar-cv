@@ -10,5 +10,14 @@ if [ ! -f src/cv.ts ]; then
 fi
 
 git pull --ff-only
-docker compose run --rm -T web sh -c 'npm ci && npm run build && rm -rf strona && mv dist strona'
+
+# Limit pamięci na budowanie (MLUBOS_BUILD_MEM) jest wspólny dla całego serwera.
+# Bez tego pliku strona buduje się bez limitu.
+LIMITY=/opt/mikrus/limity.env
+if [ -f "$LIMITY" ]; then
+  set -- --env-file "$LIMITY"
+else
+  set --
+fi
+docker compose "$@" run --rm -T web sh -c 'npm ci && npm run build && rm -rf strona && mv dist strona'
 echo "Gotowe: strona/"
